@@ -1,8 +1,10 @@
 mod linear;
 mod ruckig;
+mod dsp;
 
 pub use linear::LinearPlanner;
 pub use ruckig::RuckigPlanner;
+pub use dsp::DspPlanner;
 
 /// Output from a single planner tick.
 #[derive(Debug, Clone, Copy)]

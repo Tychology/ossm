@@ -19,6 +19,7 @@ embedded-hal-async = "1.0"
 embassy-time = { version = "0.5.1", features = ["wasm", "generic-queue-32"] }
 critical-section = { version = "1.2", features = ["std"] }
 static_cell = "2.1.1"
+console_error_panic_hook = "0.1.7"
 
 [profile.release]
 codegen-units = 1

@@ -4,6 +4,7 @@ use alloc::string::String;
 mod recorder;
 
 use ossm::planner::RuckigPlanner;
+use ossm::planner::DspPlanner;
 use ossm::{MotionLimits, MotionReceiver, MotionSender, Ossm};
 use pattern_engine::{AnyPattern, PatternInput, SharedPatternInput};
 use recorder::PatternRecorder;
@@ -29,6 +30,7 @@ pub struct TrajectoryRecorder {
 impl TrajectoryRecorder {
     #[wasm_bindgen(constructor)]
     pub fn new() -> Self {
+        console_error_panic_hook::set_once();
         let (receiver, _observer, motion) = RECORDER_OSSM_CELL.init(Ossm::new()).split();
         Self { receiver, motion }
     }
@@ -58,10 +60,17 @@ impl TrajectoryRecorder {
     ) -> TrajectoryResult {
         let timestep_secs = TIMESTEP_MS / 1000.0;
 
-        let mut planner = RuckigPlanner::new(
+
+        // let mut planner = RuckigPlanner::new(
+        //     LIMITS.max_velocity_mm_s / RANGE_MM,
+        //     LIMITS.max_acceleration_mm_s2 / RANGE_MM,
+        //     LIMITS.max_jerk_mm_s3 / RANGE_MM,
+        //     timestep_secs,
+        // );
+        let mut planner = DspPlanner::new(
             LIMITS.max_velocity_mm_s / RANGE_MM,
-            LIMITS.max_acceleration_mm_s2 / RANGE_MM,
             LIMITS.max_jerk_mm_s3 / RANGE_MM,
+            (sensation+1.01)/2.,
             timestep_secs,
         );
 
